@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MucheAI Pitch Deck</title>
+  <meta name="description" content="Public reading page for the MucheAI commercial pitch deck.">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --panel: rgba(255, 255, 255, 0.82);
+      --panel-strong: rgba(255, 255, 255, 0.94);
+      --line: rgba(33, 37, 41, 0.08);
+      --text: #1f2328;
+      --muted: #5f6b76;
+      --accent: #f08b3e;
+      --accent-dark: #be5b16;
+      --shadow: 0 24px 60px rgba(40, 24, 9, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(240, 139, 62, 0.16), transparent 26%),
+        radial-gradient(circle at top right, rgba(250, 194, 89, 0.16), transparent 26%),
+        linear-gradient(180deg, #fffaf4 0%, var(--bg) 38%, #efe9df 100%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1200px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 36px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(240, 139, 62, 0.12);
+      color: var(--accent-dark);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 6vw, 64px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      max-width: 10ch;
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 64ch;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(240, 139, 62, 0.26);
+    }
+
+    .button.secondary {
+      background: var(--panel-strong);
+      border-color: var(--line);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section {
+      margin-top: 28px;
+      background: var(--panel-strong);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-head {
+      padding: 24px 28px 0;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: -0.04em;
+    }
+
+    .section-head p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .pdf-frame {
+      padding: 24px 24px 28px;
+    }
+
+    .pdf-frame iframe {
+      width: 100%;
+      height: min(78vh, 980px);
+      border: 0;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+    }
+
+    .slides {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .slide {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
+    }
+
+    .slide img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #f3f4f6;
+    }
+
+    .slide figcaption {
+      padding: 12px 14px 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 0 6px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(100vw - 20px, 1200px);
+        padding-top: 18px;
+      }
+
+      .hero,
+      .section-head,
+      .pdf-frame,
+      .slides {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .hero {
+        padding-top: 24px;
+        padding-bottom: 24px;
+      }
+
+      .pdf-frame iframe {
+        height: 72vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">MucheAI · Public Deck</div>
+      <h1>Commercial Pitch Deck</h1>
+      <p class="lede">
+        This page hosts the public reading version of the MucheAI business pitch deck. You can read it inline,
+        open the original PDF in a new tab, or browse slide thumbnails below.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="./assets/mucheai-pitch-deck.pdf" target="_blank" rel="noreferrer">Open PDF</a>
+        <a class="button secondary" href="./assets/mucheai-pitch-deck.pdf" download>Download PDF</a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <strong>16</strong>
+          <span>slides</span>
+        </div>
+        <div class="stat">
+          <strong>16:9</strong>
+          <span>presentation aspect ratio</span>
+        </div>
+        <div class="stat">
+          <strong>Public</strong>
+          <span>GitHub Pages ready</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Read Inline</h2>
+        <p>The embedded viewer uses the original exported PDF, which preserves the slide layout and typography.</p>
+      </div>
+      <div class="pdf-frame">
+        <iframe src="./assets/mucheai-pitch-deck.pdf#view=FitH" title="MucheAI pitch deck PDF"></iframe>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Slide Preview</h2>
+        <p>Thumbnail gallery for quick scanning and mobile fallback when embedded PDF viewers are limited.</p>
+      </div>
+      <div class="slides">
+        <figure class="slide"><img src="./assets/slides/slide-01.png" alt="Slide 1"><figcaption>Slide 1</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-02.png" alt="Slide 2"><figcaption>Slide 2</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-03.png" alt="Slide 3"><figcaption>Slide 3</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-04.png" alt="Slide 4"><figcaption>Slide 4</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-05.png" alt="Slide 5"><figcaption>Slide 5</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-06.png" alt="Slide 6"><figcaption>Slide 6</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-07.png" alt="Slide 7"><figcaption>Slide 7</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-08.png" alt="Slide 8"><figcaption>Slide 8</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-09.png" alt="Slide 9"><figcaption>Slide 9</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-10.png" alt="Slide 10"><figcaption>Slide 10</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-11.png" alt="Slide 11"><figcaption>Slide 11</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-12.png" alt="Slide 12"><figcaption>Slide 12</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-13.png" alt="Slide 13"><figcaption>Slide 13</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-14.png" alt="Slide 14"><figcaption>Slide 14</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-15.png" alt="Slide 15"><figcaption>Slide 15</figcaption></figure>
+        <figure class="slide"><img src="./assets/slides/slide-16.png" alt="Slide 16"><figcaption>Slide 16</figcaption></figure>
+      </div>
+    </section>
+
+    <footer>
+      Built for public hosting on GitHub Pages.
+    </footer>
+  </main>
+</body>
+</html>
